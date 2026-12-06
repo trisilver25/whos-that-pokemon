@@ -11,12 +11,15 @@ export function PlayPage() {
 
   return (
     <PageBackground>
-      <main className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col items-center justify-center px-4 py-14 sm:px-6">
-        <h1 className="font-display text-center text-[clamp(1.75rem,6vw,3.5rem)] leading-[1.05] tracking-wide text-balance text-cream drop-shadow-[0_3px_0_rgba(23,24,28,0.55)] md:whitespace-nowrap">
-          Who's That Pokémon?
+      <main className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col items-center justify-center px-4 py-10 sm:px-6 sm:py-14">
+        <h1
+          className={`font-display text-center text-[clamp(2.25rem,10vw,2.75rem)] leading-[1.05] tracking-wide text-cream drop-shadow-[0_3px_0_rgba(23,24,28,0.55)] sm:whitespace-nowrap sm:text-[clamp(2.5rem,5vw,3.5rem)] ${status === 'revealed' ? 'hidden sm:block' : ''}`}
+        >
+          <span className="block sm:inline">Who&apos;s That </span>
+          <span className="block sm:inline">Pokémon?</span>
         </h1>
 
-        <div className="mt-4 flex w-full flex-col items-center sm:mt-5">
+        <div className="mt-3 flex w-full flex-col items-center sm:mt-5">
           <SilhouetteStage
             artwork={pokemon?.artwork}
             name={pokemon?.name}
@@ -25,7 +28,7 @@ export function PlayPage() {
             error={status === 'error'}
           />
 
-          <div className="mt-4 flex w-full justify-center sm:mt-5">
+          <div className="mt-3 flex w-full justify-center sm:mt-5">
             {status === 'revealed' && pokemon ? (
               <RevealPanel
                 key={pokemon.id}

@@ -9,7 +9,7 @@ export function PlayHeader() {
       <Button
         variant="ghost"
         onClick={() => navigate('/')}
-        className="px-3 py-2 text-sm"
+        className="relative border-[1.5px] border-cream/55 px-3 py-1.5 text-sm text-cream/90 before:absolute before:top-1/2 before:left-1/2 before:h-11 before:min-w-11 before:-translate-x-1/2 before:-translate-y-1/2 before:content-[''] sm:border-[3px] sm:border-cream/70 sm:px-3 sm:py-2 sm:text-sm sm:text-cream sm:before:hidden"
       >
         <svg
           aria-hidden

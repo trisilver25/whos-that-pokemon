@@ -73,9 +73,9 @@ export function GuessForm({ disabled, onGuess }: GuessFormProps) {
           placeholder="Type the Pokémon's name…"
           aria-label="Pokémon name"
           aria-describedby="guess-hint"
-          className="h-14 min-w-0 flex-1 rounded-2xl border-[3px] border-ink bg-cream px-5 text-lg font-bold text-ink shadow-[inset_0_3px_0_rgba(0,0,0,0.08)] placeholder:font-medium placeholder:text-[#6b5f58] focus:ring-4 focus:ring-gold/70 focus:outline-none disabled:opacity-60"
+          className="h-14 w-full min-w-0 rounded-2xl border-[3px] border-ink bg-cream px-5 text-base font-bold text-ink shadow-[inset_0_3px_0_rgba(0,0,0,0.08)] placeholder:font-medium placeholder:text-[#6b5f58] focus:ring-4 focus:ring-gold/70 focus:outline-none disabled:opacity-60 sm:flex-1"
         />
-        <Button type="submit" disabled={!canSubmit} className="h-14 sm:min-w-32">
+        <Button type="submit" disabled={!canSubmit} className="h-14 w-full sm:w-auto sm:min-w-32">
           Guess
         </Button>
       </div>
