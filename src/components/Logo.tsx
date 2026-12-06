@@ -25,10 +25,7 @@ export function Logo({ size = 'lg', className }: LogoProps) {
       className={cn('font-display text-center leading-[1.05] tracking-wide', className)}
     >
       <span className="logo-outline inline-block text-[clamp(2.6rem,7.2vw,4.75rem)]">
-        Who's That
-      </span>{' '}
-      <span className="logo-outline inline-block text-[clamp(2.6rem,7.2vw,4.75rem)]">
-        Pokémon?
+        Who's That Pokémon?
       </span>
     </h1>
   )

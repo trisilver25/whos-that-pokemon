@@ -33,7 +33,7 @@ export function RevealPanel({ pokemon, correct, onPlayAgain }: RevealPanelProps)
     >
       <div
         className={cn(
-          'px-5 py-3 text-center font-display text-2xl tracking-wide sm:text-3xl',
+          'px-5 py-3 text-center text-2xl font-extrabold tracking-wide sm:text-3xl',
           correct ? 'bg-correct text-cream' : 'bg-wrong text-cream',
         )}
       >
@@ -42,7 +42,7 @@ export function RevealPanel({ pokemon, correct, onPlayAgain }: RevealPanelProps)
 
       <div className="p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
-          <h2 className="font-display text-3xl sm:text-4xl">{pokemon.name}</h2>
+          <h2 className="text-3xl font-extrabold sm:text-4xl">{pokemon.name}</h2>
           <span className="rounded-full border-2 border-ink/15 bg-ink/5 px-2.5 py-0.5 text-sm font-extrabold text-ink/60">
             #{String(pokemon.id).padStart(3, '0')}
           </span>

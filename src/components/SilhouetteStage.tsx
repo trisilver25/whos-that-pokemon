@@ -17,19 +17,18 @@ export function SilhouetteStage({
   error,
 }: SilhouetteStageProps) {
   return (
-    <div className="relative flex items-center justify-center py-3 sm:py-5">
+    <div className="relative flex items-center justify-center py-2 sm:py-3">
       <div
         aria-hidden
-        className="absolute size-[min(84vw,26rem)] rounded-full bg-spotlight-strong/45 blur-2xl sm:size-[min(64vw,29rem)]"
+        className="absolute aspect-square w-[min(84vw,42dvh)] rounded-full bg-spotlight-strong/45 blur-2xl sm:w-[min(44dvh,500px)]"
       />
 
       <div
         className={cn(
-          'relative grid aspect-square w-[min(80vw,24rem)] place-items-center rounded-full',
+          'relative grid aspect-square w-[min(78vw,38dvh)] place-items-center rounded-full sm:w-[min(40dvh,460px)]',
           'bg-[radial-gradient(circle_at_50%_38%,#f2fcff_0%,#d7f2ff_45%,#a5ddf6_75%,#7cc7e8_100%)]',
           'ring-4 ring-white/60',
           'shadow-[inset_0_-12px_30px_rgba(30,42,90,0.18),0_18px_40px_rgba(60,5,5,0.35)]',
-          'sm:w-[min(56vw,26rem)]',
         )}
       >
         <div
@@ -39,7 +38,7 @@ export function SilhouetteStage({
 
         {loading && (
           <div role="status" className="flex flex-col items-center gap-2 text-silhouette">
-            <span aria-hidden className="font-display animate-pulse text-7xl">
+            <span aria-hidden className="animate-pulse text-7xl font-extrabold">
               ?
             </span>
             <span className="text-sm font-extrabold tracking-wide text-silhouette/70">
@@ -49,7 +48,7 @@ export function SilhouetteStage({
         )}
 
         {!loading && error && (
-          <span aria-hidden className="font-display text-7xl text-silhouette">
+          <span aria-hidden className="text-7xl font-extrabold text-silhouette">
             !
           </span>
         )}

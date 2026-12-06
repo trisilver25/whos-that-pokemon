@@ -1,20 +1,15 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { Button } from './Button'
-import { Logo } from './Logo'
 
 export function PlayHeader() {
   const navigate = useNavigate()
 
   return (
-    <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 px-4 pt-4 sm:px-6 sm:pt-6">
-      <Link to="/" aria-label="Who's That Pokémon? home" className="min-w-0 rounded-lg">
-        <Logo size="sm" />
-      </Link>
-
+    <header className="absolute top-0 right-0 z-20 p-4 pt-[max(1rem,env(safe-area-inset-top))] pr-[max(1rem,env(safe-area-inset-right))] sm:p-5 sm:pt-[max(1.25rem,env(safe-area-inset-top))] sm:pr-[max(1.25rem,env(safe-area-inset-right))]">
       <Button
         variant="ghost"
         onClick={() => navigate('/')}
-        className="shrink-0 px-3 py-2 text-sm sm:px-4 sm:text-lg"
+        className="px-3 py-2 text-sm"
       >
         <svg
           aria-hidden
@@ -24,7 +19,7 @@ export function PlayHeader() {
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="size-4 sm:size-5"
+          className="size-4"
         >
           <path d="M19 12H5M11 18l-6-6 6-6" />
         </svg>

@@ -55,24 +55,24 @@ export function OverviewModal({ onClose }: OverviewModalProps) {
           type="button"
           onClick={onClose}
           aria-label="Close overview"
-          className="absolute top-3 right-3 grid size-10 place-items-center rounded-full border-2 border-ink bg-white/70 font-display text-xl leading-none transition hover:bg-white"
+          className="absolute top-3 right-3 grid size-10 place-items-center rounded-full border-2 border-ink bg-white/70 text-xl leading-none font-bold transition hover:bg-white"
         >
           ✕
         </button>
 
-        <p className="font-display text-sm tracking-widest text-title-red uppercase">Overview</p>
-        <h2 id="overview-title" className="mt-1 font-display text-3xl sm:text-4xl">
+        <p className="text-sm font-extrabold tracking-widest text-title-red uppercase">Overview</p>
+        <h2 id="overview-title" className="mt-1 text-3xl font-extrabold sm:text-4xl">
           How to play
         </h2>
 
         <ol className="mt-6 space-y-4">
           {STEPS.map((step, index) => (
             <li key={step.title} className="flex gap-4">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full border-2 border-ink bg-gold font-display text-base">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full border-2 border-ink bg-gold text-base font-extrabold">
                 {index + 1}
               </span>
               <div>
-                <h3 className="font-display text-lg leading-tight">{step.title}</h3>
+                <h3 className="text-lg leading-tight font-extrabold">{step.title}</h3>
                 <p className="mt-0.5 text-sm leading-relaxed font-semibold text-ink/70">
                   {step.body}
                 </p>

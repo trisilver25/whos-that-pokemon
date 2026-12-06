@@ -1,3 +1,5 @@
-export function cn(...classes: Array<string | false | null | undefined>) {
-  return classes.filter(Boolean).join(' ')
+type ClassValue = string | false | null | undefined
+
+export function cn(...classes: Array<ClassValue | ClassValue[]>): string {
+  return classes.flat().filter(Boolean).join(' ')
 }
