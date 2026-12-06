@@ -1,19 +1,19 @@
-import { useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Button } from '../components/Button'
-import { Logo } from '../components/Logo'
-import { OverviewModal } from '../components/OverviewModal'
-import { PageBackground } from '../components/PageBackground'
+import { useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "../components/Button";
+import { Logo } from "../components/Logo";
+import { OverviewModal } from "../components/OverviewModal";
+import { PageBackground } from "../components/PageBackground";
 
 export function HomePage() {
-  const navigate = useNavigate()
-  const [overviewOpen, setOverviewOpen] = useState(false)
-  const overviewButtonRef = useRef<HTMLButtonElement>(null)
+  const navigate = useNavigate();
+  const [overviewOpen, setOverviewOpen] = useState(false);
+  const overviewButtonRef = useRef<HTMLButtonElement>(null);
 
   const closeOverview = () => {
-    setOverviewOpen(false)
-    window.requestAnimationFrame(() => overviewButtonRef.current?.focus())
-  }
+    setOverviewOpen(false);
+    window.requestAnimationFrame(() => overviewButtonRef.current?.focus());
+  };
 
   return (
     <PageBackground>
@@ -21,11 +21,11 @@ export function HomePage() {
         <Logo />
 
         <p className="mt-5 max-w-md text-base font-bold text-balance text-cream/90 sm:mt-7 sm:text-lg">
-          Guess the Pokémon hiding in the silhouette. One guess. Endless Pokémon.
+          Think you know them all?
         </p>
 
         <div className="mt-8 flex w-full max-w-xs flex-col gap-4 sm:mt-10 sm:max-w-sm">
-          <Button size="lg" onClick={() => navigate('/play')}>
+          <Button size="lg" onClick={() => navigate("/play")}>
             Play
           </Button>
           <Button
@@ -39,7 +39,7 @@ export function HomePage() {
         </div>
 
         <p className="mt-10 text-xs font-semibold text-cream/60">
-          Generation 1 · Data and artwork from{' '}
+          Generation 1 · Data and artwork from{" "}
           <a
             href="https://pokeapi.co"
             target="_blank"
@@ -53,5 +53,5 @@ export function HomePage() {
 
       {overviewOpen && <OverviewModal onClose={closeOverview} />}
     </PageBackground>
-  )
+  );
 }
