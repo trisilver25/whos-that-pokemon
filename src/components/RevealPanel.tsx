@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import type { KeyboardEvent } from 'react'
 import { cn } from '../lib/cn'
 import { getTypeStyle } from '../lib/typeColors'
 import type { PokemonDetail } from '../types/pokemon'
@@ -7,12 +8,14 @@ import { Button } from './Button'
 type RevealPanelProps = {
   pokemon: PokemonDetail
   correct: boolean
-  onPlayAgain: () => void
+  onNext: () => void
+  onFinish: () => void
 }
 
-export function RevealPanel({ pokemon, correct, onPlayAgain }: RevealPanelProps) {
+export function RevealPanel({ pokemon, correct, onNext, onFinish }: RevealPanelProps) {
   const panelRef = useRef<HTMLElement>(null)
-  const playAgainRef = useRef<HTMLButtonElement>(null)
+  const nextRef = useRef<HTMLButtonElement>(null)
+  const finishRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -22,8 +25,23 @@ export function RevealPanel({ pokemon, correct, onPlayAgain }: RevealPanelProps)
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
       block: 'nearest',
     })
-    playAgainRef.current?.focus({ preventScroll: true })
+    nextRef.current?.focus({ preventScroll: true })
   }, [])
+
+  const handleActionsKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+
+    const buttons = [nextRef.current, finishRef.current].filter(
+      (button): button is HTMLButtonElement => button !== null,
+    )
+    const currentIndex = buttons.indexOf(document.activeElement as HTMLButtonElement)
+    if (currentIndex === -1) return
+
+    event.preventDefault()
+    const direction = event.key === 'ArrowRight' ? 1 : -1
+    const nextIndex = (currentIndex + direction + buttons.length) % buttons.length
+    buttons[nextIndex]?.focus()
+  }
 
   return (
     <section
@@ -40,7 +58,7 @@ export function RevealPanel({ pokemon, correct, onPlayAgain }: RevealPanelProps)
         {correct ? 'Correct!' : 'Not quite!'}
       </div>
 
-      <div className="p-5 sm:p-6">
+      <div className="p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
           <h2 className="text-3xl font-extrabold sm:text-4xl">{pokemon.name}</h2>
           <span className="rounded-full border-2 border-ink/15 bg-ink/5 px-2.5 py-0.5 text-sm font-extrabold text-ink/60">
@@ -48,7 +66,7 @@ export function RevealPanel({ pokemon, correct, onPlayAgain }: RevealPanelProps)
           </span>
         </div>
 
-        <div className="mt-3 flex flex-wrap justify-center gap-2">
+        <div className="mt-2 flex flex-wrap justify-center gap-2 sm:mt-3">
           {pokemon.types.map((type) => (
             <span
               key={type}
@@ -60,13 +78,24 @@ export function RevealPanel({ pokemon, correct, onPlayAgain }: RevealPanelProps)
           ))}
         </div>
 
-        <p className="mt-4 text-center text-[0.95rem] leading-relaxed font-semibold text-ink/80 sm:text-base">
+        <p className="mt-3 text-center text-[0.95rem] leading-relaxed font-semibold text-ink/80 sm:text-base">
           {pokemon.flavorText}
         </p>
 
-        <Button ref={playAgainRef} size="lg" onClick={onPlayAgain} className="mt-5 w-full">
-          Play Again
-        </Button>
+        <div className="mt-3 flex justify-center">
+          <span className="inline-flex rounded-full border-2 border-ink/20 bg-silhouette px-3 py-1 text-sm font-extrabold text-gold">
+            {correct ? '+1 point' : '+0 points'}
+          </span>
+        </div>
+
+        <div className="mt-4 flex gap-3" onKeyDown={handleActionsKeyDown}>
+          <Button ref={nextRef} size="lg" onClick={onNext} className="min-w-0 flex-1">
+            Next
+          </Button>
+          <Button ref={finishRef} size="lg" variant="secondary" onClick={onFinish} className="min-w-0 flex-1">
+            Finish
+          </Button>
+        </div>
       </div>
     </section>
   )

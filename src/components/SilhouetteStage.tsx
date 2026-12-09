@@ -17,15 +17,23 @@ export function SilhouetteStage({
   error,
 }: SilhouetteStageProps) {
   return (
-    <div className="relative flex items-center justify-center py-2 sm:py-3">
+    <div className={cn('relative flex items-center justify-center', revealed ? 'py-1 sm:py-2' : 'py-2 sm:py-3')}>
       <div
         aria-hidden
-        className="absolute aspect-square w-[min(84vw,42dvh)] rounded-full bg-spotlight-strong/45 blur-2xl sm:w-[min(44dvh,500px)]"
+        className={cn(
+          'absolute aspect-square rounded-full bg-spotlight-strong/45 blur-2xl',
+          revealed
+            ? 'w-[min(74vw,34dvh)] sm:w-[min(38dvh,440px)]'
+            : 'w-[min(84vw,42dvh)] sm:w-[min(44dvh,500px)]',
+        )}
       />
 
       <div
         className={cn(
-          'relative grid aspect-square w-[min(78vw,38dvh)] place-items-center rounded-full sm:w-[min(40dvh,460px)]',
+          'relative grid aspect-square place-items-center rounded-full',
+          revealed
+            ? 'w-[min(68vw,30dvh)] sm:w-[min(34dvh,400px)]'
+            : 'w-[min(78vw,38dvh)] sm:w-[min(40dvh,460px)]',
           'bg-[radial-gradient(circle_at_50%_38%,#f2fcff_0%,#d7f2ff_45%,#a5ddf6_75%,#7cc7e8_100%)]',
           'ring-4 ring-white/60',
           'shadow-[inset_0_-12px_30px_rgba(30,42,90,0.18),0_18px_40px_rgba(60,5,5,0.35)]',

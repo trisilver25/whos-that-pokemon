@@ -3,13 +3,22 @@ import { fetchPokemonDetail, POKEMON_COUNT } from '../lib/pokeapi'
 import { isCorrectGuess } from '../lib/normalizeGuess'
 import type { PokemonDetail } from '../types/pokemon'
 
-type QuizStatus = 'loading' | 'guessing' | 'revealed' | 'error'
+type QuizStatus = 'loading' | 'guessing' | 'revealed' | 'finished' | 'error'
+
+export type MissedEntry = {
+  id: number
+  name: string
+  typed: string
+}
 
 type QuizState = {
   status: QuizStatus
   pokemon: PokemonDetail | null
   isCorrect: boolean | null
   errorMessage: string | null
+  score: number
+  answeredCount: number
+  missed: MissedEntry[]
 }
 
 const initialState: QuizState = {
@@ -17,6 +26,9 @@ const initialState: QuizState = {
   pokemon: null,
   isCorrect: null,
   errorMessage: null,
+  score: 0,
+  answeredCount: 0,
+  missed: [],
 }
 
 function createShuffledIds() {
@@ -65,33 +77,36 @@ export function useQuiz() {
     requestRef.current = requestId
     lastIdRef.current = id
 
-    setState({
+    setState((current) => ({
+      ...current,
       status: 'loading',
       pokemon: null,
       isCorrect: null,
       errorMessage: null,
-    })
+    }))
 
     try {
       const pokemon = await fetchPokemonDetail(id)
       if (requestRef.current !== requestId) return
 
-      setState({
+      setState((current) => ({
+        ...current,
         status: 'guessing',
         pokemon,
         isCorrect: null,
         errorMessage: null,
-      })
+      }))
     } catch (error) {
       if (requestRef.current !== requestId) return
 
-      setState({
+      setState((current) => ({
+        ...current,
         status: 'error',
         pokemon: null,
         isCorrect: null,
         errorMessage:
           error instanceof Error ? error.message : 'Something went wrong.',
-      })
+      }))
     }
   }, [])
 
@@ -99,7 +114,7 @@ export function useQuiz() {
     void load(pickNextId())
   }, [load, pickNextId])
 
-  const playAgain = useCallback(() => {
+  const nextPokemon = useCallback(() => {
     loadNext()
   }, [loadNext])
 
@@ -113,11 +128,29 @@ export function useQuiz() {
     setState((current) => {
       if (current.status !== 'guessing' || !current.pokemon) return current
 
+      const correct = isCorrectGuess(guess, current.pokemon)
+      const typed = guess.trim()
+      const missed = correct
+        ? current.missed
+        : [...current.missed, { id: current.pokemon.id, name: current.pokemon.name, typed }]
+
       return {
         ...current,
         status: 'revealed',
-        isCorrect: isCorrectGuess(guess, current.pokemon),
+        isCorrect: correct,
+        score: current.score + (correct ? 1 : 0),
+        answeredCount: current.answeredCount + 1,
+        missed,
       }
+    })
+  }, [])
+
+  const finish = useCallback(() => {
+    // Invalidate any in-flight load so it can't overwrite the finished screen.
+    requestRef.current += 1
+    setState((current) => {
+      if (current.status === 'finished' || current.answeredCount < 1) return current
+      return { ...current, status: 'finished' }
     })
   }, [])
 
@@ -130,7 +163,8 @@ export function useQuiz() {
   return {
     ...state,
     submitGuess,
-    playAgain,
+    nextPokemon,
+    finish,
     retry,
   }
 }
